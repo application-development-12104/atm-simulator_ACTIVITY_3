@@ -1,0 +1,61 @@
+using System;
+
+public class Activity3
+{
+    public static void Main(string[] args)
+    {
+        int menu;
+        double balance = 1000.00;
+        double deposit = 0;
+        double withdraw = 0;
+        bool isPrompting = true;
+        
+        Console.WriteLine("ATM Simulator by Jan Philip Bugayong");
+        
+        while(isPrompting){
+            
+            Console.WriteLine("\nMenu:");
+            Console.WriteLine("1. Check Balance");
+            Console.WriteLine("2. Deposit Money");
+            Console.WriteLine("3. Withdraw Money");
+            Console.WriteLine("4. Exit");
+            Console.Write("\nEnter your choice: ");
+            menu = Convert.ToInt32(Console.ReadLine());
+            if(menu==4){
+                Console.WriteLine("Thank you for using the ATM Simulator");
+                break;
+            }else{
+            switch(menu){
+                case 1: 
+                    Console.WriteLine("Your current balance is $"+balance.ToString("F2"));
+                break;
+                case 2: 
+                    Console.Write("Enter the amount to deposit: ");
+                    deposit = Convert.ToDouble(Console.ReadLine());
+                    if(deposit>0){
+                        balance+=deposit;
+                        Console.WriteLine("Deposit Successful! Your new balance is $"+balance.ToString("F2"));
+                    }else{
+                        Console.WriteLine("Enter a valid or positive amount.");
+                    }
+                break;
+                case 3:
+                    Console.Write("Enter the amount to withdraw: ");
+                    withdraw = Convert.ToDouble(Console.ReadLine());
+                    if(withdraw>balance){
+                        Console.WriteLine("Insufficient Balance! Please enter a smaller amount.");
+                    }else{
+                        balance-=withdraw;
+                        Console.WriteLine("Withdrawal Successful! Your new balance is $"+balance.ToString("F2"));
+                    }
+                break;
+                default: 
+                    Console.WriteLine("Please enter a valid choice.");
+                break;
+            }
+            }
+        
+        }
+        
+    }
+}
