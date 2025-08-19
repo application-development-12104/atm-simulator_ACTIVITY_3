@@ -1,0 +1,117 @@
+using System;
+
+namespace ATMSimulatorActivity2
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            
+        
+            Console.WriteLine("ATM Simulator: [John Dave Tindoc]\n");
+
+          
+            double balance = 1000.00;
+            int choice;
+            double amount;
+
+        MenuStart: 
+
+            while (true) 
+            {
+                
+              
+                Console.WriteLine("1: Check Balance");
+                Console.WriteLine("2: Deposit Money");
+                Console.WriteLine("3: Withdraw Money");
+                Console.WriteLine("4: Exit");
+                Console.Write("Enter your choice: ");
+
+                bool isValidChoice = int.TryParse(Console.ReadLine(), out choice);
+
+                if (!isValidChoice)
+                {
+                    Console.WriteLine("Invalid input. Please enter a number between 1 and 4.");
+                    goto MenuStart;
+                }
+
+                switch (choice)
+                {
+                    case 1:
+                        Console.WriteLine($"\nYour current balance is: ${balance:F2}");
+                        break;
+
+                    case 2:
+                        while (true)
+                        {
+                            Console.Write("\nEnter amount to deposit: ");
+                            if (double.TryParse(Console.ReadLine(), out amount))
+                            {
+                                if (amount > 0)
+                                {
+                                    balance += amount;
+                                    Console.WriteLine($"Deposit successful. New balance: ${balance:F2}");
+                                    break;
+                                }
+                                else
+                                {
+                                    Console.WriteLine("Amount must be positive. Please try again.");
+                                    continue; 
+                                }
+                            }
+                            else
+                            {
+                                Console.WriteLine("Invalid input. Please enter a valid number.");
+                                continue;
+                            }
+                        }
+                        break;
+
+                    case 3:
+                        while (true)
+                        {
+                            Console.Write("\nEnter amount to withdraw: ");
+                            if (double.TryParse(Console.ReadLine(), out amount))
+                            {
+                                if (amount <= 0)
+                                {
+                                    Console.WriteLine("Amount must be greater than zero. Please try again.");
+                                    continue;
+                                }
+                                else if (amount > balance)
+                                {
+                                    Console.WriteLine("Insufficient balance! Please enter a smaller amount.");
+                                    continue; 
+                                }
+                                else
+                                {
+                                    balance -= amount;
+                                    Console.WriteLine($"Withdrawal successful. New balance: ${balance:F2}");
+                                    break;
+                                }
+                            }
+                            else
+                            {
+                                Console.WriteLine("Invalid input. Please enter a valid number.");
+                                continue;
+                            }
+                        }
+                        break;
+
+                    case 4:
+                        
+                        Console.WriteLine("\nThank you for using the ATM Simulator!");
+                        break; 
+
+                    default:
+                        Console.WriteLine("Insufficient balance! Please Enter a smaller amount.");
+                        goto MenuStart; 
+                }
+
+                
+                if (choice == 4)
+                    break;
+            }
+        }
+    }
+}
