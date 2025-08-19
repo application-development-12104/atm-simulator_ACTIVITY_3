@@ -1,0 +1,84 @@
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            Console.WriteLine("ATM simulator by Dave Gonzaga");
+            Console.WriteLine("------------------------------------");
+
+            double balance = 1000.00;
+            int choice;
+            while (true)
+            {
+                Console.WriteLine("\nMenu:");
+                Console.WriteLine("1: Check balance");
+                Console.WriteLine("2: Deposit money");
+                Console.WriteLine("3: Withdraw money");
+                Console.WriteLine("4: Exit");
+                Console.Write("Enter your choice: ");
+
+                bool isValidChoice = int.TryParse(Console.ReadLine(), out choice);
+
+                if (!isValidChoice)
+                {
+                    Console.WriteLine("Invalid input. Please enter a number from 1 to 4.");
+                    continue;
+                }
+
+                switch (choice)
+                {
+                    case 1:
+                        Console.WriteLine($"Your current balance is: ${balance:F2}");
+                        break;
+
+                    case 2:
+                        double deposit;
+                        while (true)
+                        {
+                            Console.Write("Enter amount to deposit: ");
+                            bool isValidDeposit = double.TryParse(Console.ReadLine(), out deposit);
+                            if (!isValidDeposit || deposit <= 0)
+                            {
+                                Console.WriteLine("Invalid amount. Please enter a positive number.");
+                                continue;
+                            }
+                            balance += deposit;
+                            Console.WriteLine($"Successfully deposited ${deposit:F2}. New balance: ${balance:F2}");
+                            break;
+                        }
+                        break;
+
+                    case 3:
+                        double withdraw;
+                        while (true)
+                        {
+                            Console.Write("Enter amount to withdraw: ");
+                            bool isValidWithdraw = double.TryParse(Console.ReadLine(), out withdraw);
+                            if (!isValidWithdraw || withdraw <= 0)
+                            {
+                                Console.WriteLine("Invalid amount. Please enter a positive number.");
+                                continue;
+                            }
+                            else if (withdraw > balance)
+                            {
+                                Console.WriteLine("Insufficient balance. Try a smaller amount.");
+                                continue;
+                            }
+                            balance -= withdraw;
+                            Console.WriteLine($"Successfully withdrew ${withdraw:F2}. New balance: ${balance:F2}");
+                            break;
+                        }
+                        break;
+
+                    case 4:
+                        Console.WriteLine("Thank you for using the Simple Banking Application!");
+                        return;
+
+                    default:
+                        Console.WriteLine("Invalid option. Please choose a valid menu option.");
+                        break;
+                }
+            }
+        }
+    }
+}
