@@ -1,0 +1,93 @@
+
+using System;
+
+class ATMSimulator
+{
+    static void Main()
+    {
+        // Step 2: Display name and program title
+        Console.WriteLine("\t\t\t=====================================");
+        Console.WriteLine("\t\t\tATM Simulator by Jesserita R. Abellana");
+        Console.WriteLine("\t\t\t=====================================\n");
+
+        // Step 3: Start with initial balance
+        double balance = 1000.00;
+        int choice;
+
+    Menu: // Label for goto
+        while (true)
+        {
+            // Display menu
+            Console.WriteLine("\nMenu:");
+            Console.WriteLine("1. Check Balance");
+            Console.WriteLine("2. Deposit Money");
+            Console.WriteLine("3. Withdraw Money");
+            Console.WriteLine("4. Exit");
+            Console.Write("Enter your choice (1-4): ");
+
+            // Validate menu input
+            if (!int.TryParse(Console.ReadLine(), out choice))
+            {
+                Console.WriteLine("Invalid input. Please enter a number from 1 to 4.");
+                goto Menu;
+            }
+
+            switch (choice)
+            {
+                case 1:
+                    Console.WriteLine($"\nYour current balance is: ${balance:F2}");
+                    break;
+
+                case 2:
+                    Console.Write("\nEnter amount to deposit: ");
+                    double deposit;
+                    if (!double.TryParse(Console.ReadLine(), out deposit))
+                    {
+                        Console.WriteLine("Invalid input. Please enter a numeric value.");
+                        continue;
+                    }
+                    if (deposit <= 0)
+                    {
+                        Console.WriteLine("Deposit amount must be positive.");
+                        continue;
+                    }
+                    balance += deposit;
+                    Console.WriteLine($"Successfully deposited ${deposit:F2}. New balance: ${balance:F2}");
+                    break;
+
+                case 3:
+                    Console.Write("\nEnter amount to withdraw: ");
+                    double withdraw;
+                    if (!double.TryParse(Console.ReadLine(), out withdraw))
+                    {
+                        Console.WriteLine("Invalid input. Please enter a numeric value.");
+                        continue;
+                    }
+                    if (withdraw <= 0)
+                    {
+                        Console.WriteLine("Withdrawal amount must be positive.");
+                        continue;
+                    }
+                    if (withdraw > balance)
+                    {
+                        Console.WriteLine("Insufficient balance. Try a smaller amount.");
+                        continue;
+                    }
+                    balance -= withdraw;
+                    Console.WriteLine($"Successfully withdrew ${withdraw:F2}. New balance: ${balance:F2}");
+                    break;
+
+                case 4:
+                    Console.WriteLine("\nThank you for using the ATM. Goodbye!");
+                    break;
+
+                default:
+                    Console.WriteLine("Invalid option. Please select a valid option from 1 to 4.");
+                    goto Menu;
+            }
+
+            if (choice == 4)
+                break; // Step 7: Exit loop if user chooses 4
+        }
+    }
+}
