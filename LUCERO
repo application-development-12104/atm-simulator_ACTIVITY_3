@@ -1,0 +1,100 @@
+using System;
+
+namespace ATMApp
+{
+    class Program
+    {
+        private static decimal balance = 1000.00m;
+
+        static void Main()
+        {
+            Console.WriteLine("============================");
+            Console.WriteLine("ATM Simulator by Kemar C. Lucero");
+            Console.WriteLine("============================\n");
+
+            bool running = true;
+
+            while (running)
+            {
+            Menu:
+                Console.WriteLine("\nMenu:");
+                Console.WriteLine("1. Check Balance");
+                Console.WriteLine("2. Deposit Money");
+                Console.WriteLine("3. Withdraw Money");
+                Console.WriteLine("4. Exit");
+                Console.Write("\nEnter your choice: ");
+
+                string input = Console.ReadLine();
+
+                switch (input)
+                {
+                    case "1":
+                        Console.WriteLine($"\nYour current balance is: {balance:C}");
+                        break;
+
+                    case "2":
+                        Console.Write("\nEnter amount to deposit: ");
+                        string depInput = Console.ReadLine();
+
+                        if (decimal.TryParse(depInput, out decimal deposit))
+                        {
+                            if (deposit > 0)
+                            {
+                                balance += deposit;
+                                Console.WriteLine($"Successfully deposited {deposit:C}");
+                            }
+                            else
+                            {
+                                Console.WriteLine("Deposit amount must be positive.");
+                                continue;
+                            }
+                        }
+                        else
+                        {
+                            Console.WriteLine("Invalid input. Please enter a valid number.");
+                            continue;
+                        }
+                        break;
+
+                    case "3":
+                        Console.Write("\nEnter amount to withdraw: ");
+                        string withInput = Console.ReadLine();
+
+                        if (decimal.TryParse(withInput, out decimal withdraw))
+                        {
+                            if (withdraw > 0 && withdraw <= balance)
+                            {
+                                balance -= withdraw;
+                                Console.WriteLine($"Successfully withdrew {withdraw:C}");
+                            }
+                            else if (withdraw <= 0)
+                            {
+                                Console.WriteLine("Withdrawal amount must be positive.");
+                                continue;
+                            }
+                            else
+                            {
+                                Console.WriteLine("Insufficient balance.");
+                                continue;
+                            }
+                        }
+                        else
+                        {
+                            Console.WriteLine("Invalid input. Please enter a valid number.");
+                            continue;
+                        }
+                        break;
+
+                    case "4":
+                        Console.WriteLine("\nThank you for using the ATM. Goodbye!");
+                        running = false;
+                        break;
+
+                    default:
+                        Console.WriteLine("Invalid menu option. Please try again.");
+                        goto Menu;
+                }
+            }
+        }
+    }
+}
