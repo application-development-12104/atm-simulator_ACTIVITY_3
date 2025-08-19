@@ -1,0 +1,87 @@
+using System;
+class Program
+{
+    static void Main()
+    {
+        // Step 2: Display your name and the program title
+        Console.WriteLine("Welcome to the ATM Simulator!");
+        Console.WriteLine("Created by: Quia-ot");
+        Console.WriteLine();
+        // Step 3: Start with a balance of 1000.00
+        decimal balance = 1000.00m; // Initial balance
+        int option; // Variable to store user menu choice
+        // Step 4: Use a while loop to keep the program running
+        while (true)
+        {
+            // Display the menu options
+            Console.WriteLine("Please choose an option:");
+            Console.WriteLine("1: Check balance");
+            Console.WriteLine("2: Deposit money");
+            Console.WriteLine("3: Withdraw money");
+            Console.WriteLine("4: Exit");
+            Console.Write("Enter your choice: ");
+            // Try to parse the user input to an integer
+            if (!int.TryParse(Console.ReadLine(), out option))
+            {
+                // If input is not a valid integer, inform the user and continue
+                Console.WriteLine("Invalid input. Please enter a number between 1 and 4.");
+                continue; // Go back to the start of the loop
+            }
+            // Step 8: Use a goto statement for invalid menu options
+            switch (option)
+             {
+                case 1: // Check balance
+                    Console.WriteLine($"Your current balance is: ${balance:F2}");
+                    break;
+                case 2: // Deposit money
+                    Console.Write("Enter the amount to deposit: ");
+                    decimal depositAmount;
+                    // Input validation for deposit
+                    if (decimal.TryParse(Console.ReadLine(), out depositAmount) && depositAmount > 0)
+                    {
+                        balance += depositAmount; // Add deposit amount to balance
+                        Console.WriteLine($"You have successfully deposited: ${depositAmount:F2}");
+                    }
+                    else
+                    {
+                        Console.WriteLine("Invalid amount. Please enter a positive number.");
+                    }
+                    break;
+                case 3: // Withdraw money
+                    Console.Write("Enter the amount to withdraw: ");
+                    decimal withdrawAmount;
+                    // Input validation for withdrawal
+                    if (decimal.TryParse(Console.ReadLine(), out withdrawAmount))
+                    {
+                        if (withdrawAmount > 0 && withdrawAmount <= balance)
+                        {
+                            balance -= withdrawAmount; // Subtract withdrawal amount from balance
+                            Console.WriteLine($"You have successfully withdrawn: ${withdrawAmount:F2}");
+                        }
+                        else if (withdrawAmount > balance)
+                         {
+                            Console.WriteLine("Insufficient funds. Please enter a valid amount.");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Invalid amount. Please enter a positive number.");
+                        }
+                    }
+                    else
+                    {
+                        Console.WriteLine("Invalid input. Please enter a valid number.");
+                    }
+                    break;
+                case 4: // Exit
+                    Console.WriteLine("Thank you for using the ATM Simulator. Goodbye!");
+                    return; // Exit the program
+                default:
+                    // If the user enters an invalid option, inform them
+                    Console.WriteLine("Invalid option. Please choose a number between 1 and 4.");
+                    break; // Go back to the start of the loop
+            }
+            // Print a blank line for better readability
+            Console.WriteLine();
+        }
+    }
+}
