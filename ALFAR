@@ -1,0 +1,105 @@
+using System;
+
+namespace SimpleATM
+{
+    class Program
+    {
+        static void Main(string[] args)
+        {
+            // Step 2: Display name and title
+            Console.WriteLine("   John Dave P. Alfar");
+            Console.WriteLine("***********************************");
+            Console.WriteLine("   Your Name - Simple ATM System   ");
+            Console.WriteLine("***********************************\n");
+
+            // Step 3: Start with balance = 1000.00
+            double balance = 1000.00;
+            int choice;
+
+            // Step 4: Use a while loop until user exits
+            while (true)
+            {
+            Menu: // Step 8: label for goto
+                Console.WriteLine("\n===== ATM Menu =====");
+                Console.WriteLine("1: Check Balance");
+                Console.WriteLine("2: Deposit Money");
+                Console.WriteLine("3: Withdraw Money");
+                Console.WriteLine("4: Exit");
+                Console.Write("Enter your choice: ");
+
+                // Read menu choice
+                if (!int.TryParse(Console.ReadLine(), out choice))
+                {
+                    Console.WriteLine("Invalid input! Please enter a number.");
+                    goto Menu; // send back to menu
+                }
+
+                // Step 3 + 5: Handle choices using switch
+                switch (choice)
+                {
+                    case 1: // Check Balance
+                        Console.WriteLine($"\nYour current balance is: {balance:C}");
+                        break;
+
+                    case 2: // Deposit Money
+                        Console.Write("\nEnter amount to deposit: ");
+                        if (double.TryParse(Console.ReadLine(), out double deposit))
+                        {
+                            if (deposit <= 0)
+                            {
+                                Console.WriteLine("Deposit amount must be positive.");
+                                continue; // Step 6: re-prompt
+                            }
+                            balance += deposit;
+                            Console.WriteLine($"Deposit successful. New balance: {balance:C}");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Invalid input. Please enter a valid number.");
+                        }
+                        break;
+
+                    case 3: // Withdraw Money
+                        Console.Write("\nEnter amount to withdraw: ");
+                        if (double.TryParse(Console.ReadLine(), out double withdraw))
+                        {
+                            if (withdraw <= 0)
+                            {
+                                Console.WriteLine("Withdrawal amount must be positive.");
+                                continue; // Step 6: re-prompt
+                            }
+                            if (withdraw > balance)
+                            {
+                                Console.WriteLine("Insufficient balance. Try a smaller amount.");
+                                continue; // Step 6: re-prompt
+                            }
+                            balance -= withdraw;
+                            Console.WriteLine($"Withdrawal successful. New balance: {balance:C}");
+                        }
+                        else
+                        {
+                            Console.WriteLine("Invalid input. Please enter a valid number.");
+                        }
+                        break;
+
+                    case 4: // Exit
+                        Console.WriteLine("\nThank you for using the ATM. Goodbye!");
+                        break; // Step 7: exit loop
+
+                    default: // Invalid option
+                        Console.WriteLine("\nInvalid menu option. Please try again.");
+                        goto Menu; // Step 8: go back to menu
+                }
+
+                // Exit loop when choice = 4
+                if (choice == 4)
+                {
+                    break;
+                }
+            }
+
+            Console.WriteLine("\nPress any key to exit...");
+            Console.ReadKey();
+        }
+    }
+}
