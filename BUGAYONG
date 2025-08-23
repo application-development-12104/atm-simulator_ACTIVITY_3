@@ -1,0 +1,72 @@
+// Online C# Editor for free
+// Write, Edit and Run your C# code using C# Online Compiler
+
+using System;
+
+public class Activity3
+{
+    public static void Main(string[] args)
+    {
+        
+        int menu = 1;
+        bool isPrompt = true;
+        double balance = 1000;
+        double deposit = 0;
+        double withdraw = 0;
+        
+        Console.WriteLine("ATM Simulator by Jan Philip Bugayong\n");
+            while(isPrompt==true){
+                invalid:
+                if(menu<=0||menu>4){
+                Console.WriteLine ("\nInvalid choice! Please try again.\n");
+                }
+                Console.WriteLine("Menu:");
+                Console.WriteLine("1. Check Balance");
+                Console.WriteLine("2. Deposit Money");
+                Console.WriteLine("3. Withdraw Money");
+                Console.WriteLine("4. Exit");
+                Console.Write("\nEnter your choice: ");
+                menu = Convert.ToInt32(Console.ReadLine());
+                
+                
+                switch(menu){
+                    case 1: 
+                        Console.WriteLine("\nYour balance is $" + balance.ToString("F2") + "\n");
+                    break;
+                    case 2:
+                        depo:
+                        Console.Write("Enter the amount to deposit: ");
+                        deposit = Convert.ToDouble(Console.ReadLine());
+                        if(deposit<=0){
+                            Console.WriteLine("\nInvalid amount entered! Please try again.\n");
+                            goto depo;
+                        }
+                        else{
+                            balance+=deposit;
+                            Console.WriteLine("\nDeposit Successful! Your new balance is $" + balance.ToString("F2") + "\n");
+                        }
+                    break;
+                    case 3: 
+                        with:
+                        Console.Write("Enter the amount to withdraw: ");
+                        withdraw = Convert.ToDouble(Console.ReadLine());
+                        if(withdraw>balance){
+                            Console.WriteLine("\nInsufficient Balance! Please enter a smaller amount.\n");
+                            goto with;
+                        }
+                        else{
+                            balance-=withdraw;
+                            Console.WriteLine("\nWithdrawal Successful! Your new balance is $" + balance.ToString("F2") + "\n");
+                        }
+                    break;
+                    case 4: 
+                        isPrompt=false; 
+                    break;
+                    default: 
+                        goto invalid; 
+                    break;
+                }
+            }
+    }
+
+}
